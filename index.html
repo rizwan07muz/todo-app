@@ -1,0 +1,74 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 300px;
+            border-radius: 10px;
+        }
+        input{
+            padding: 10px;
+            width: 200px;
+        }
+        li {
+            background: white;
+            padding: 10px;
+            margin: 10px auto;
+            width: 250px;
+            display: flex;
+            justify-content: space-between;
+
+        }
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+    <body>
+        <div class="card">
+            <h1 id="name">I Love Abeeha Rizwan</h1>
+            <p id="about">I am learning web development 🚀</p>
+
+            <input type="text" id="taskInput" placeholder="Enter a task">
+            <button onclick="addTask()">Add</button>
+            <ul id="taskList"></ul>
+        </div>
+
+        <script>
+            function addTask() {
+                let input = document.getElementById("taskInput");
+                let task = input.value;
+
+                if (task === "") return;
+
+                let li = document.createElement("li");
+                li.innerText = task;
+
+                //delete button 
+                let btn = document.createElement("button");
+                btn.innerText = "delete";
+                btn.onclick = function (){
+                    li.remove();
+                }
+                li.appendChild(btn);
+
+                document.getElementById("taskList").appendChild(li);
+
+                input.value =""; //clear input
+
+            }            
+        </script>
+    </body> 
+</html>
